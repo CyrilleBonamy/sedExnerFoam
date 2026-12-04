@@ -47,7 +47,7 @@ betaRep = repAngle * np.pi / 180
 qavX, qavY, qavZ = rdf.readvector(
     "./", time, "qavVf", boundary="bed", verbose=False)
 magQav = np.sqrt(qavX**2 + qavZ**2)
-# slope angle from sedExnerFOAM
+# slope angle from sedExnerFoam
 betaOF = rdf.readscalar("./", time, "betaVf", boundary="bed", verbose=False)
 # compute slope angle from qav components
 betaPY = np.arctan(np.abs(qavZ/qavX))

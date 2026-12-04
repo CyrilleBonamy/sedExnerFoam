@@ -18,6 +18,11 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Makes the absolute flux divergence free after a mesh motion
+    (CorrectPhi with rAUf = 1), as in pimpleFoam. Called from
+    sedExnerFoam.C when correctPhi is on, after phi = Sf & Uf.
+
 \*---------------------------------------------------------------------------*/
 CorrectPhi
 (

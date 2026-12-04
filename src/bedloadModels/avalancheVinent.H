@@ -18,6 +18,16 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Avalanche bedload for slopes steeper than the repose angle, from the
+    law used by Vinent et al. (2019):
+        qav = Qav pos(beta - betaRep)
+              (tanh(tan beta) - tanh(tan betaRep))/(1 - tanh(tan betaRep))
+              * slopeDir
+    beta: local bed slope angle, betaRep: repose angle (radians),
+    slopeDir: unit downslope direction.
+    Keyword (bedloadModel dictionary): Qav [m2/s], default 1e-3.
+
 \*---------------------------------------------------------------------------*/
 #ifndef avalancheVinent_H
 #define avalancheVinent_H

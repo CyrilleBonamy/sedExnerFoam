@@ -18,6 +18,14 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Exchange between suspension and bed for the Exner equation.
+    Deposition on each bed face: D = Cs_b ((Ws & n) - bedPhi/Sface).
+    Net source per face: DE = D - E Vcell/Sface (E from CsEqn.H), added to
+    dVsed as DE * S (real, not projected, face area).
+
+    Assumption: patch face index = faMesh face index (single bed patch).
+
 \*---------------------------------------------------------------------------*/
 
 // reference to erosion and deposition terms

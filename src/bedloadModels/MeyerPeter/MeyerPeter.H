@@ -18,6 +18,12 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Meyer-Peter and Mueller (1948):
+        qb* = 8 (|shields| - critShields)^1.5   (0 below threshold)
+    Coefficients are fixed (alpha = 8, exponent 1.5); use 'custom' to
+    change them.
+
 \*---------------------------------------------------------------------------*/
 #ifndef MeyerPeter_H
 #define MeyerPeter_H

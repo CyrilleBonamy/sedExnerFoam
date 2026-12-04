@@ -24,37 +24,68 @@ License
     along with OpenFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
 Application
-    suspensionFoam
+    sedExnerFoam
 
 Group
     grpBasicSolvers
 
 Description
-    Scalar transport and incompressible turbulent flow solver.
+    Incompressible turbulent flow (PIMPLE, ALE moving mesh) coupled with
+    suspended load transport, bedload transport on a finite-area mesh of
+    the bed, and bed evolution through the Exner equation.
+    See doc/governingEq.doc for the equations and doc/input.doc for the
+    input keywords.
+
+    Order of operations in one time step (file names are the includes):
+
+    deltaT: CourantNo + bedCourantNo (dH of the previous step) + setDeltaT,
+            or setRDeltaT in LTS mode
+    ++runTime
+    PIMPLE outer loop (k = 1..nOuterCorrectors)
+    |  k = 1: storeBedState    save Cs, qb and the bed displacement at t
+    |                          (every iteration restarts from them),
+    |                          zbIter = 0
+    |  k = 1 or moveMeshOuterCorrectors:
+    |      mesh.controlledUpdate()  moves the mesh to the displacement set
+    |                               by meshMove at the previous iteration
+    |      correctPhiBed, HsedBed update (rigidBed)
+    |  UEqn, pEqn loop, turbulence->correct()
+    |  if sedimentBed:
+    |      qb <- qbStart
+    |      bedShearStress      resets dVsed and phiqbProj, slope, Shields
+    |      bedload             critShields, qsat, saturation -> qb,
+    |                          sedimAvalanche -> qav
+    |  if suspension:
+    |      Cs <- CsStart (MULES on, k > 1)
+    |      CsEqn               diffusivity, erosion E, Cs transport, Ws
+    |  if sedimentBed:
+    |      exnerEqn
+    |          balanceBedload      phiqbProj, dVsed += -div(qb + qav)
+    |          erosionDeposition   dVsed += (D - E) S  (suspension on)
+    |          dH from dVsed (ABorder), filterExner, zbRelax / zbTol
+    |          meshMove            bed point displacement = start + dH
+    |          checkCellInversion  warning only
+    write: finite-area fields mapped to volume fields (shieldsVf, qbVf...)
+
+    Fields shared between files are created in createFields.H and
+    createFaFields.H (mostly as autoPtr, accessed with .ref()).
+
+    Main assumptions of the current implementation:
+    - bed displacement along eg only (vertical);
+    - Exner balance on the horizontal projection of the faMesh;
+    - most bed loops use the fvPatch face index as faMesh face index,
+      which holds for a single bed patch only;
+    - saturation type implicit1D: 1D along x, serial runs only.
 
 \*---------------------------------------------------------------------------*/
-//    \heading Solver details
-//    The equation is given by:
-//
-//    \f[
-//        \ddt{T} + \div \left(\vec{U} T\right) - \div \left(D_T \grad T \right)
-//        = S_{T}
-//    \f]
-
-//    Where:
-//    \vartable
-//        Cs         | Volumic fraction
-//        \vec{U}    | Velocity
-//        \vec{R}    | Stress tensor
-//        p          | Pressure
-//        \vec{S}_U  | Momentum source
-//    \endvartable
-
 //    \heading Required fields
 //    \plaintable
-//        Cs      | Passive scalar
-//        U       | Velocity [m/s]
-//        p       | Kinematic pressure, p/rho [m2/s2]
+//        U, p    | Velocity [m/s], kinematic pressure [m2/s2]
+//        Cs, Ws  | Suspended volume fraction [-], settling velocity [m/s]
+//                | (suspension on)
+//        finite-area/qb | Bedload flux [m2/s] (sedimentBed on)
+//        pointDisplacementz or pointDisplacement | Mesh motion field
+//                | (bedMotion on)
 //        \<turbulence fields\> | As required by user selection
 //    \endplaintable
 

@@ -18,6 +18,10 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Soulsby and Whitehouse (1997):
+        critShields0 = 0.3/(1 + 1.2 Dstar) + 0.055 (1 - exp(-0.02 Dstar))
+
 \*---------------------------------------------------------------------------*/
 #ifndef Soulsby_H
 #define Soulsby_H

@@ -1,0 +1,101 @@
+/**
+ * \file        codeStructure.doc
+ * \author      Cyrille Bonamy and contributors
+ * \date        December 05, 2026
+ * \brief       Structure of the sedExnerFoam solver source code (doc)
+ */
+/*! \page codeStructure Code structure (developers)
+@brief How the sedExnerFoam solver is organised, for developers
+
+\tableofcontents
+
+\section cs_files Solver files
+
+The solver (applications/solvers/sedExnerFoam) is a single main file,
+sedExnerFoam.C, and include files (.H) inserted in the time loop. Each
+include file starts with a Description block.
+
+file | role
+-----|-----
+createFields.H | fluid and sediment properties, p, U, phi, suspension fields, turbulence
+createFaFields.H | bedloadProperties, sedimentBed object, finite-area fields and options
+storeBedState.H | state at the beginning of the time step (Cs, qb, bed displacement)
+bedCourantNo.H | time step limit from the bed motion (maxCoBed)
+UEqn.H, pEqn.H, correctPhiBed.H | PIMPLE flow solution, as in pimpleFoam
+bedShearStress.H | reset of dVsed and phiqbProj, bed slope, Shields number
+bedload.H | critical Shields number, saturated bedload, saturation, avalanche
+sedimAvalanche.H | avalanche bedload qav
+CsEqn.H | sediment diffusivity, erosion flux, suspended load equation, Ws
+exnerEqn.H | Exner equation, filters, sub-iteration relaxation
+balanceBedload.H | bedload flux through the edges and its divergence in dVsed
+erosionDeposition.H | deposition minus erosion in dVsed
+filter.H | smoothing operators (explicit diffusion, implicit biharmonic)
+meshMove.H | bed point displacement imposed on the mesh motion solver
+checkCellInversion.H | diagnostic of inverted bed cells
+setRDeltaT.H | local time stepping (LTS)
+balanceMass.H, bedFormVelocity.H, filterShields.H | not used
+
+The models are in src: bedloadModels, criticalShieldsModels, settlingModels
+(formula and reference in the Description of each header), sedimentBed
+(bed object and finite-area mesh) and projectedFiniteArea (horizontal
+projection of the finite-area mesh).
+
+\section cs_loop Order of operations in a time step
+
+\verbatim
+deltaT: CourantNo + bedCourantNo (dH of the previous step) + setDeltaT,
+        or setRDeltaT in LTS mode
+++runTime
+PIMPLE outer loop (k = 1..nOuterCorrectors)
+|  k = 1: storeBedState          save Cs, qb, bed displacement at t
+|  k = 1 or moveMeshOuterCorrectors:
+|      mesh.controlledUpdate()   apply the displacement set by meshMove
+|      correctPhiBed, HsedBed (rigidBed)
+|  UEqn, pEqn loop, turbulence->correct()
+|  sedimentBed on:  qb <- qbStart
+|                   bedShearStress   (resets dVsed, phiqbProj)
+|                   bedload          (-> qb, sedimAvalanche -> qav)
+|  suspension on:   Cs <- CsStart (MULES on, k > 1)
+|                   CsEqn            (erosion E, Cs, Ws)
+|  sedimentBed on:  exnerEqn
+|                     balanceBedload    dVsed += -div(qb + qav)
+|                     erosionDeposition dVsed += (D - E) S
+|                     dH, filterExner, zbRelax/zbTol
+|                     meshMove          displacement = start + dH
+|                     checkCellInversion
+write: finite-area fields mapped to volume fields
+\endverbatim
+
+Every outer iteration restarts the bed quantities from the beginning of
+the time step (qbStart, CsStart, dispVals0): dH is always the increment
+over the whole time step, so the converged state does not depend on the
+number of sub-iterations. The mesh seen by the flow at iteration k is the
+one computed by meshMove at iteration k-1.
+
+\section cs_conventions Conventions
+
+- eg = g/|g|. Bed elevation is measured along -eg; the bed points move
+  along eg only.
+- The faMesh face normals point out of the fluid, into the bed
+  (g & n > 0 is checked at start-up).
+- The Exner balance is written on the horizontal projection of the
+  faMesh (projectedFaMesh): projected face areas S_proj, projected edge
+  vectors Le pointing from the owner face to the neighbour face. A
+  positive edge flux phiqbProj leaves the owner face.
+- dVsed is a volume rate (m3/s) per face; dH = morphoAccFactor deltaT
+  dVsed/(CsMax S_proj) is positive when the bed rises.
+- Many shared fields are autoPtr created in createFields.H or
+  createFaFields.H and accessed with .ref() in the include files.
+
+\section cs_assumptions Current limitations
+
+- Single bed patch: several loops use the fvPatch face index as the faMesh
+  face index (CsEqn.H, erosionDeposition.H, bedCourantNo.H,
+  storeBedState.H, meshMove.H).
+- Parallel runs: processor edges of the bedload balance use the
+  neighbour face value only, and the face to vertex interpolation of dH is
+  not synchronised across processors.
+- Saturation type implicit1D: 1D along x, serial only.
+- Exner restart: dVsed (Adams-Bashforth history) and dH are not written.
+
+*/

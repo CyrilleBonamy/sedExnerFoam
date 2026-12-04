@@ -18,6 +18,15 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Volume fields and fluid/sediment properties: p, U, phi, gravity and
+    its unit vector eg, transportProperties (nu, rhoF, rhoS, dS, CsMax, Sc,
+    Dstar), suspensionProperties (suspension, MULESformulation,
+    diffusivity, wallDiffusivity, CsbMax, settling model), suspension
+    fields (Cs, Ws, Erosion, Deposition, phip, diffSed), turbulence model
+    and the volume copies of finite-area fields used for post-processing
+    (shieldsVf, qbVf, ...).
+
 \*---------------------------------------------------------------------------*/
 
 Info<< "Reading field p\n" << endl;

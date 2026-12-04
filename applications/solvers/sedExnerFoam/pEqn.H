@@ -18,6 +18,11 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Pressure corrector, as in pimpleFoam (consistent/SIMPLEC option,
+    ddtCorr with Uf on moving meshes). Leaves phi relative to the mesh
+    motion.
+
 \*---------------------------------------------------------------------------*/
 volScalarField rAU(1.0/UEqn.A());
 volVectorField HbyA(constrainHbyA(rAU*UEqn.H(), U, p));

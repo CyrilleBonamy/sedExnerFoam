@@ -22,10 +22,19 @@ Class
     Foam::faMeshProjection
 
 Description
-    Manage the presence of a sediment bed in the domain
+    Projection of a faMesh on the plane normal to projectNormal (the
+    horizontal plane, normal eg, in the solvers): face centres, edge
+    centres, point coordinates, face areas S = S_faMesh (n & eg) and edge
+    vectors Le (projected direction, length of the projected edge,
+    pointing from owner to neighbour face). Topology (owner, neighbour,
+    numbers of faces/edges) is copied from the faMesh.
+    The geometry is computed on demand and cached; it is not recomputed
+    when the mesh moves, which is valid as long as the bed points only
+    move along projectNormal.
 
 SourceFiles
-    faMeshProjection.C
+    projectedFaMesh.C
+    projectedFaMeshDemandDrivenData.C
 
 \*---------------------------------------------------------------------------*/
 

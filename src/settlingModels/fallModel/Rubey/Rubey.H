@@ -18,6 +18,11 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Rubey (1933):
+        Ufall0 = sqrt((s - 1) g dS)
+                 (sqrt(2/3 + 36/Dstar^3) - sqrt(36/Dstar^3))
+
 \*---------------------------------------------------------------------------*/
 #ifndef Rubey_H
 #define Rubey_H

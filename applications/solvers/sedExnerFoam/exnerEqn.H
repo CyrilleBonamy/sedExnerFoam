@@ -18,6 +18,26 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Exner equation on the horizontally projected faMesh:
+        dH = morphoAccFactor/CsMax * deltaT * dVsed / Sproj
+    dVsed: bedload divergence (balanceBedload.H) + deposition - erosion
+    (erosionDeposition.H). dH > 0 means the bed rises.
+
+    Time scheme (ABorder): 0 explicit Euler, 1 Adams-Bashforth for a
+    variable time step,
+        dH = (deltaT (1 + deltaT/(2 deltaT0)) dVsed
+            - deltaT^2/(2 deltaT0) dVsed.old) /(CsMax Sproj)
+
+    Optional filter of dH (filterExner type): dZDiffusive,
+    JohnsonZyserman, implicitBiharmonic (see filter.H).
+
+    PIMPLE-Exner sub-iterations: dH is always the increment over the
+    whole time step. From the second outer iteration it is relaxed with
+    zbRelax against the previous iterate, and max|dH - dH_prev| is
+    compared with zbTol (convergence is reported, it does not stop the
+    PIMPLE loop). Then the mesh is moved (meshMove.H).
+
 \*---------------------------------------------------------------------------*/
 
 const faMesh& aMesh = bed.aMesh();

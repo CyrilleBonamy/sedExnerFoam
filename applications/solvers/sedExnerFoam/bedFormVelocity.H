@@ -18,6 +18,11 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Unused (include commented out in exnerEqn.H, fields commented out in
+    createFaFields.H). Estimate of a bed form migration velocity from the
+    bedload flux jump and bed level jump across each edge.
+
 \*---------------------------------------------------------------------------*/
 
 vectorField& VelBfE = VelBfEdgesPtr.ref();

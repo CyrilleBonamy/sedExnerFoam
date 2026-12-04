@@ -18,6 +18,9 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Richardson and Zaki (1954): f = (1 - Cs)^n. Keyword: n (required).
+
 \*---------------------------------------------------------------------------*/
 #ifndef Zaki_H
 #define Zaki_H

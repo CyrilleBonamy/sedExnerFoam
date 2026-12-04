@@ -18,6 +18,13 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Diagnostic only: counts the bed cells in which a bed point is higher
+    (along -eg) than the lowest non-bed point of the same cell, which
+    signals a cell inverted by the bed motion. Prints a warning with the
+    maximum penetration; does not stop the run. Heuristic: may give false
+    positives/negatives on non-convex or strongly skewed cells.
+
 \*---------------------------------------------------------------------------*/
 
 const polyBoundaryMesh& bMesh = mesh.boundaryMesh();

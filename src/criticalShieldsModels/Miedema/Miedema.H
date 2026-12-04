@@ -18,6 +18,11 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Fit of the Shields curve attributed to Miedema:
+        critShields0 = 0.2285 Dstar^-1.02
+                       + 0.0575 (1 - exp(-0.0225 Dstar))
+
 \*---------------------------------------------------------------------------*/
 #ifndef Miedema_H
 #define Miedema_H

@@ -18,6 +18,35 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Suspended load: settling flux, sediment diffusivity, erosion source on
+    the bed patches, then transport equation for the volume fraction Cs.
+
+    Ws flux and mesh motion: phip = phi + flux(Ws), Ws flux made relative
+    to the mesh motion with (U + Ws) (see doc governingEq).
+    Diffusivity: nut/Sc ("turbulent") or nuEff/Sc ("effective"), plus an
+    optional near-bed term epsWall0*0.5*(1 - tanh(beta*(y - ks)/ks)).
+
+    Erosion (bed cells only), Van Rijn (1984) reference concentration:
+        T     = |shields|/critShields - 1
+        cbRef = min(0.015 (dS/zbRef) T+^1.5 Dstar^-0.3, CsbMax),
+                zbRef = 2.5 dS
+        cb    = min(cbRef exp(-|Ws|/diffSed (z1 - zbRef)), CsbMax),
+                z1 = distance from bed face to first cell centre
+        E     = cb/Vcell ((Ws & n) Sface - bedPhi)
+    With rigidBed on, E is limited so that one time step cannot erode more
+    than the sediment layer HsedBed above the rigid bed.
+
+    MULESformulation on : explicit MULES advection, upper bound hard-coded
+                          to 0.99*0.7 (not CsMax), then implicit
+                          diffusion correction.
+    MULESformulation off: fully implicit fvScalarMatrix.
+    Ws is updated at the end from the settling model (hindered settling).
+
+    Assumptions: the patch face index facei is used as the faMesh face
+    index (shields, critShields, areaCentres...): valid for a single bed
+    patch only. A cell with two bed faces keeps the last erosion value.
+
 \*---------------------------------------------------------------------------*/
 
 // Access variables relative to suspension

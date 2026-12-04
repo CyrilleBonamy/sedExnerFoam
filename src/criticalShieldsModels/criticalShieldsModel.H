@@ -18,6 +18,22 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Base class of the critical Shields number models (run-time selection
+    on the 'type' entry of bedloadProperties/criticalShieldsModel; the
+    value 'readFromFile' is handled by the solver and builds no model).
+    A model provides the flat bed value critShields0(Dstar), with
+        Dstar = dS ((rhoS/rhoF - 1) g/nu^2)^(1/3)   (computed by the solver)
+
+    slopeCorrection on/off (default off), for a bed slope beta, repose
+    angle phi and angle alpha between the downslope direction and the
+    shear stress:
+        critShields = critShields0 (cos(beta') sqrt(1 - (sin(alpha)
+                      tan(beta')/tan(phi))^2) - cos(alpha) sin(beta')
+                      /tan(phi)),   beta' = min(beta, phi)
+    Note: viscousDiameter() and Dstar() are not used by the solvers;
+    viscousDiameter() uses the integer exponent 1/3 (= 0).
+
 \*---------------------------------------------------------------------------*/
 #ifndef criticalShieldsModel_H
 #define criticalShieldsModel_H

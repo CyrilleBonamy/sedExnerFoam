@@ -18,6 +18,12 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Local time step (LTS) from the flow Courant number, as in the
+    OpenFOAM LTS solvers (maxCo, rDeltaTSmoothingCoeff,
+    rDeltaTDampingCoeff, maxDeltaT). The bed Courant constraint
+    (bedCourantNo.H) is not applied in LTS mode.
+
 \*---------------------------------------------------------------------------*/
 {
     volScalarField& rDeltaT = trDeltaT.ref();

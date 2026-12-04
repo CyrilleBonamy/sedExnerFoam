@@ -18,6 +18,29 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Bedload flux on the faMesh.
+
+    1. Critical Shields number with slope correction (skipped with
+       criticalShieldsModel readFromFile).
+    2. Saturated bedload qsat from the bedload model
+       (qsat = Einstein number * qb*(shields, critShields)).
+    3. Relaxation of qb towards qsat (bedloadProperties/saturation):
+       - none        : qb = qsat
+       - explicit    : dqb/dt = (qsat - qb)/Tsat - (Lsat/Tsat) d(qb)/ds,
+                       explicit Euler, Tsat limited to 2 deltaT
+       - semiImplicit: same equation, relaxation term implicit
+       - implicit1D  : steady qb + Lsat dqb/dx = qsat solved with a dense
+                       LU; 1D along x, serial only, faces assumed ordered
+       d(qb)/ds is the derivative along the bedload direction, written as
+       the upwind edge flux (qb & Le) qb/|qb| on the projected mesh.
+       qb restarts at every PIMPLE outer iteration from its value at the
+       beginning of the time step (qbStart, see sedExnerFoam.C).
+    4. Avalanche flux (sedimAvalanche.H) if enabled in the bedload model.
+
+    Coupled (processor) edges are treated with the same upwind flux on
+    both sides. In explicit mode, physical boundary edges get no flux.
+
 \*---------------------------------------------------------------------------*/
 
 // access to saturated bedload and bedload fields
@@ -173,7 +196,7 @@ else if (saturationType == "explicit")
     const vectorField& xFacesProj = meshProj.areaCentres();
     // projected edge centers coordinates
     const vectorField& xEdgesProj = meshProj.edgeCentres();
-    // projected edge vectors, oriented toward owner face
+    // projected edge vectors, pointing from owner to neighbour face
     const vectorField& LeProj = meshProj.Le();
     //Info << "Le: " << LeProj << endl;
     // area of projected mesh faces
@@ -297,7 +320,7 @@ else if (saturationType == "semiImplicit")
     const vectorField& xFacesProj = meshProj.areaCentres();
     // projected edge centers coordinates
     const vectorField& xEdgesProj = meshProj.edgeCentres();
-    // projected edge vectors, oriented toward owner face
+    // projected edge vectors, pointing from owner to neighbour face
     const vectorField& LeProj = meshProj.Le();
     // area of projected mesh faces
     const scalarField& SfProj = meshProj.S();

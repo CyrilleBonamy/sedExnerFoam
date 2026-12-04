@@ -18,6 +18,17 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Avalanche (gravity) bedload when the bed slope exceeds the repose
+    angle, Vinent et al. (2019) law from bedloadModels/avalancheVinent:
+        qav = Qav slopeDir pos(beta - betaRep)
+              (tanh(tan beta) - tanh(tan betaRep))/(1 - tanh(tan betaRep))
+    onEdge off (default): qav computed on faces, added to qb in
+                          balanceBedload.H.
+    onEdge on           : flux added directly to phiqbProj on internal
+                          edges (unprojected Le). Currently without effect,
+                          because balanceBedload.H resets phiqbProj.
+
 \*---------------------------------------------------------------------------*/
 
 // access to projected faMesh

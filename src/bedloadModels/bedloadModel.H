@@ -18,6 +18,21 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Base class of the bedload models (run-time selection on the 'type'
+    entry of bedloadProperties/bedloadModel). A model returns the
+    dimensionless flux qb* and the saturated bedload is
+        qsat = sqrt((rhoS/rhoF - 1) g dS^3) * qb*(shields, critShields)
+    oriented along the Shields vector (Einstein number, einsteinNumber()).
+
+    Options of the bedloadModel dictionary handled here:
+        coefShields     multiplies the Shields number (default 1)
+        slopeCorrection on/off (default off): qsat is computed with
+                        shields - gamma*gradZb, and set to zero below
+                        threshold (|shields| < critShields)
+        gamma           slope correction coefficient (default 0.1)
+        avalanche       on/off (default on): builds avalancheVinent
+
 \*---------------------------------------------------------------------------*/
 #ifndef bedloadModel_H
 #define bedloadModel_H

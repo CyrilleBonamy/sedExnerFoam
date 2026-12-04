@@ -18,6 +18,9 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    No hindrance: f = 1.
+
 \*---------------------------------------------------------------------------*/
 #ifndef None_H
 #define None_H

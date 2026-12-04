@@ -18,6 +18,11 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Base class of the single particle fall velocity models (run-time
+    selection on the 'type' entry of suspensionProperties/fallModel).
+    Dstar = dS ((rhoS/rhoF - 1) g/nu^2)^(1/3).
+
 \*---------------------------------------------------------------------------*/
 #ifndef FallModel_H
 #define FallModel_H

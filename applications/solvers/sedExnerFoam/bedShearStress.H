@@ -18,6 +18,22 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Bed shear stress and Shields number on the bed patches.
+
+    1. Resets dVsed (after storing its old-time value for the
+       Adams-Bashforth scheme) and phiqbProj.
+    2. Bed slope: gradZb = -slopeAngle * slopeDir, beta = |gradZb|, with
+       slopeAngle = acos(n & eg) and slopeDir the downslope direction.
+    3. Shields number on each bed patch face:
+           shields = coefShields (-n & Reff)/(|g| dS (rhoS - rhoF)),
+           Reff = rhoF nuEff dev(twoSymm(grad(U))),
+       restricted to its tangential component, then mapped to the faMesh.
+    4. Optional diffusive filter (filterShields).
+
+    Note: Reff is computed on the whole volume mesh, inside the loop over
+    the bed patches, although only its bed patch values are used.
+
 \*---------------------------------------------------------------------------*/
 
 // reset phiqbProj to 0

@@ -18,6 +18,10 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Stokes law: Ufall0 = g dS^2 (s - 1)/(18 nu), s = rhoS/rhoF.
+    Valid for small particle Reynolds numbers only.
+
 \*---------------------------------------------------------------------------*/
 #ifndef Stokes_H
 #define Stokes_H

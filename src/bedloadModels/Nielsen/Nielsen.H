@@ -18,6 +18,12 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Nielsen (1992):
+        qb* = 12 |shields|^0.5 (|shields| - critShields)   (0 below
+        threshold)
+    Coefficients are fixed; use 'custom' to change them.
+
 \*---------------------------------------------------------------------------*/
 #ifndef Nielsen_H
 #define Nielsen_H

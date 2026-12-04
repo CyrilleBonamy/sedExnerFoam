@@ -18,6 +18,20 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Reads constant/bedloadProperties, builds the sedimentBed object (faMesh,
+    projected faMesh, bedload and critical Shields models) and creates the
+    finite-area fields and options used by the morphodynamics:
+    saturation (type, Tsat, Lsat), exnerAdvection (qbScheme, qavScheme),
+    reposeAngle (transportProperties), morphoAccFactor, maxCoBed,
+    fixedFaPatches, ABorder, filterExner, filterShields, rigidBed.
+    See doc/input.doc for the keyword reference.
+
+    Fields read from the time directory: qb (finite-area), critShields
+    (only with criticalShieldsModel readFromFile), rigidBed (only with
+    rigidBed on). Others start from zero and are not written, so dVsed
+    history (ABorder 1) is lost at restart.
+
 \*---------------------------------------------------------------------------*/
 
 Info<< "Reading bedloadProperties\n" << endl;

@@ -18,6 +18,13 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Van Rijn (1984), transport stage formulation:
+        T   = |shields|/critShields - 1
+        qb* = 0.053 T+^2.1 Dstar^-0.3,
+        Dstar = dS ((rhoS/rhoF - 1) g/nu^2)^(1/3)
+    Coefficients are fixed.
+
 \*---------------------------------------------------------------------------*/
 #ifndef vanRijn_H
 #define vanRijn_H

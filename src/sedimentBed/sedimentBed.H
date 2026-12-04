@@ -22,10 +22,19 @@ Class
     Foam::sedimentBed
 
 Description
-    Manage the presence of a sediment bed in the domain
+    Sediment bed object, built from constant/bedloadProperties:
+    sedimentBed on/off, sedimentBedPatches, bedMotion, rigidBed.
+    Owns the finite-area mesh of the bed patches (aMesh), its horizontal
+    projection along g (aProjMesh), the volume/surface mapping (vsm), the
+    bedload model and the critical Shields model (left empty with
+    criticalShieldsModel type readFromFile: critShieldsModel() must not be
+    called in that case).
+    interpFaceToVertices: area-weighted interpolation of a face field to
+    the faMesh points, computed on the local processor only.
 
 SourceFiles
-    sedbedManager.C
+    sedimentBed.C
+    sedimentBedDemandDrivenData.C
 
 \*---------------------------------------------------------------------------*/
 

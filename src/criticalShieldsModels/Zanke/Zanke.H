@@ -18,6 +18,10 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Fit of the Shields curve attributed to Zanke:
+        critShields0 = 0.145 Dstar^-0.5 + 0.045 10^(-1100 Dstar^-2.25)
+
 \*---------------------------------------------------------------------------*/
 #ifndef Zanke_H
 #define Zanke_H

@@ -18,6 +18,11 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Modified Richardson and Zaki law that vanishes at CsMax:
+        f = (1 - Cs)^(n - 1) ((1 - Cs/CsMax) neg(Cs - CsMax))^CsMax
+    Keyword: n (required).
+
 \*---------------------------------------------------------------------------*/
 #ifndef ZakiModified_H
 #define ZakiModified_H

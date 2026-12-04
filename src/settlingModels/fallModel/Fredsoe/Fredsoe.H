@@ -18,6 +18,13 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Drag law balance as in Fredsoe and Deigaard (1992):
+        Ufall0 = sqrt(4 (s - 1) g dS/(3 Cd)),
+        Cd = 1.4 + 36 nu/(Ufall0 dS)
+    solved by fixed point iterations (start 0.1 m/s, relative tolerance
+    1e-3, at most 1000 iterations).
+
 \*---------------------------------------------------------------------------*/
 #ifndef Fredsoe_H
 #define Fredsoe_H

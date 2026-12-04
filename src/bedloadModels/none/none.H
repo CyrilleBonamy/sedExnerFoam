@@ -18,6 +18,10 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    No bedload: qb* = 0 (bed shear stress and Shields number are still
+    computed).
+
 \*---------------------------------------------------------------------------*/
 #ifndef none_H
 #define none_H

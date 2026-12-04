@@ -18,6 +18,10 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Soulsby (1997):
+        Ufall0 = nu/dS (sqrt(10.36^2 + 1.049 Dstar^3) - 10.36)
+
 \*---------------------------------------------------------------------------*/
 #ifndef SoulsbyFall_H
 #define SoulsbyFall_H

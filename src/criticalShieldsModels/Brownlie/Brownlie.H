@@ -18,6 +18,11 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Brownlie (1981) fit of the Shields curve, written with Dstar
+    (Rp = Dstar^1.5):
+        critShields0 = 0.22 Dstar^-0.9 + 0.06 10^(-7.7 Dstar^-0.9)
+
 \*---------------------------------------------------------------------------*/
 #ifndef Brownlie_H
 #define Brownlie_H

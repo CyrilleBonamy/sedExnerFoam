@@ -102,7 +102,15 @@ If the 'exnerAdvection' sub-dictionary is absent, the defaults above apply.
 parameter | description                                                        | default     |
 ----------|-----------------------------------------------------------------------|-------------|
 type      | bedload transport model (see bedloadModels)                           | MeyerPeter  |
-onEdge    | compute the avalanche bedload flux directly on faMesh edges instead of on faces | off |
+onEdge    | compute the avalanche bedload flux directly on faMesh edges instead of on faces (currently without effect, the edge flux is reset in balanceBedload.H) | off |
+coefShields | multiplication factor applied to the Shields number | 1 |
+slopeCorrection | on/off: bedload computed with shields - gamma*gradZb, and zero below threshold | off |
+gamma     | slope correction coefficient (used if slopeCorrection on)              | 0.1 |
+avalanche | on/off avalanche bedload (Vinent et al. 2019 law, see avalancheVinent.H) | on |
+Qav       | avalanche bedload coefficient (m^2/s)                                  | 1e-3 |
+alpha, aExp, bExp | coefficients of the 'custom' model, qb* = alpha shields^aExp (shields - critShields)^bExp (required for type=custom) | - |
+
+Available types: MeyerPeter, Nielsen, Camenen, vanRijn, custom, none. The formula of each model is given in the Description of its header in src/bedloadModels.
 
 If the 'bedloadModel' sub-dictionary is absent, type=MeyerPeter is used with onEdge=off.
 
@@ -112,6 +120,9 @@ parameter | description                                                        |
 ----------|-----------------------------------------------------------------------|--------------|
 type      | critical Shields number model (see criticalShieldsModels); the special value 'readFromFile' reads a user-provided non-uniform critShields field from \<time\>/finite-area/critShields instead of computing it, and disables the slope correction in bedload.H | fixedValue |
 value     | constant critical Shields number (only used when type=fixedValue)     | 0.047        |
+slopeCorrection | on/off correction of the critical Shields number for the bed slope and the angle between slope and shear stress (see criticalShieldsModel.H) | off |
+
+Available types: fixedValue, Soulsby, Brownlie, Miedema, Zanke, readFromFile.
 
 If the 'criticalShieldsModel' sub-dictionary is absent, type=fixedValue with value=0.047 is used.
 
@@ -119,9 +130,11 @@ If the 'criticalShieldsModel' sub-dictionary is absent, type=fixedValue with val
 
 parameter | description                                                        | default      |
 ----------|-----------------------------------------------------------------------|--------------|
-type      | filter formulation applied to the bed level increment dH (none, dZDiffusive, JohnsonZyserman) | dZDiffusive |
-alpha     | filter diffusivity coefficient                                        | 0.1          |
-Nfilt     | number of filter passes                                               | 3            |
+type      | filter formulation applied to the bed level increment dH (none, dZDiffusive, JohnsonZyserman, implicitBiharmonic) | dZDiffusive |
+alpha     | filter coefficient (diffusivity alpha*dl^2 for the explicit filters, alpha*dl^4 for implicitBiharmonic; must be >= 0) | 0.1 |
+Nfilt     | number of filter passes (dZDiffusive, JohnsonZyserman only)           | 3            |
+
+dl is the smallest distance between neighbouring face centres of the projected bed mesh. The explicit filters (dZDiffusive, JohnsonZyserman) are stable for alpha <= 0.25 on 2D bed meshes (0.5 in 1D). implicitBiharmonic solves (I + alpha dl^4 L^2) dH_f = dH with a conjugate gradient and conserves the total bed volume; it has no stability limit.
 
 If the 'filterExner' sub-dictionary is absent, or type=none, no filtering of dH is applied.
 

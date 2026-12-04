@@ -18,6 +18,9 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Constant fall velocity. Keyword: value [m/s] (required).
+
 \*---------------------------------------------------------------------------*/
 #ifndef FallFixedValue_H
 #define FallFixedValue_H

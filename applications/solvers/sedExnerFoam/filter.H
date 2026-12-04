@@ -18,6 +18,25 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Smoothing operators on the projected faMesh, used for the Shields
+    number (filterShields) and the bed level increment (filterExner).
+
+    filterField      : N explicit diffusion passes
+                       v <- v + Kex/S sum_edges w (v_N - v_O),
+                       w = (d & Le)/|d|^2, Kex = alpha dl^2. Conservative.
+                       Explicit, stable for alpha <= 1/4 (2D) or 1/2 (1D).
+    implicitBiharmonicFilter: solves (I + alpha dl^4 L^2) v = v0 with a
+                       conjugate gradient in the area-weighted inner
+                       product (L: projected Laplacian with non-orthogonal
+                       weights clipped to >= 0), then restores the total
+                       volume exactly.
+    dl is the smallest projected distance between neighbouring faces
+    (projectedMinEdgeDistance). Physical boundaries are zero-flux;
+    processor edges use the neighbour values exchanged through the
+    exchangeField argument, whose internal field is overwritten and then
+    restored by filterField.
+
 \*---------------------------------------------------------------------------*/
 
 #include "coupledFaPatch.H"

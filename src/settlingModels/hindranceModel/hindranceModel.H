@@ -18,6 +18,10 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Base class of the hindered settling functions f(Cs, CsMax) (run-time
+    selection on the 'type' entry of suspensionProperties/hindranceModel).
+
 \*---------------------------------------------------------------------------*/
 #ifndef HindranceModel_H
 #define HindranceModel_H

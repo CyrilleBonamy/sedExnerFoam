@@ -18,6 +18,12 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Camenen and Larson (2005), no threshold, exponential decay below
+    critical conditions:
+        qb* = 12 |shields|^1.5 exp(-4.5 critShields/|shields|)
+    Coefficients are fixed.
+
 \*---------------------------------------------------------------------------*/
 #ifndef Camenen_H
 #define Camenen_H

@@ -18,6 +18,29 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    Bedload balance on the horizontally projected faMesh: computes the
+    projected bedload flux through every edge, phiqbProj = (qb + qav) & Le,
+    and accumulates its divergence into dVsed (volume per unit time, m3/s,
+    before division by the projected face area in exnerEqn.H).
+
+    Edge values: qbScheme  = upwind (default) | centered
+                 qavScheme = centered (default) | upwind
+    Orientation: projected Le points from the owner face to the neighbour
+    face, so phiqbProj > 0 means sediment leaving the owner face.
+    Boundary edges use the boundary value of qb/qav.
+    With rigidBed on, the flux leaving a face with no sediment left
+    (HsedBed <= 1e-6 m) is set to zero.
+
+    Must be called after bedShearStress.H (which resets dVsed) and
+    bedload.H. Resets phiqbProj itself.
+
+    Known limitations:
+    - processor edges use the neighbour value only (processor faPatchField
+      holds the neighbour face values): not conservative in parallel;
+    - the reset of phiqbProj discards the avalanche flux added on edges by
+      sedimAvalanche.H when onEdge is on.
+
 \*---------------------------------------------------------------------------*/
 
 // Access to shear stress induced bedload and avalanche related bedload
@@ -38,7 +61,7 @@ phiqbProj = Zero;
 const vectorField& xEdgesProj = meshProj.edgeCentres();
 // projected face centers coordinates
 const vectorField& xFacesProj = meshProj.areaCentres();
-// projected edge vectors, oriented toward owner face
+// projected edge vectors, pointing from owner to neighbour face
 const vectorField& LeProj = meshProj.Le();
 // face owner list
 const labelList& owner = meshProj.edgeOwner();

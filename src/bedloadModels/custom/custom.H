@@ -18,6 +18,12 @@ License
     You should have received a copy of the GNU General Public License
     along with ScourFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
+Description
+    User defined power law (Nielsen / Meyer-Peter form):
+        qb* = alpha |shields|^aExp (|shields| - critShields)+^bExp
+    Keywords (all required): alpha, aExp, bExp.
+    Meyer-Peter: alpha 8, aExp 0, bExp 1.5. Nielsen: 12, 0.5, 1.
+
 \*---------------------------------------------------------------------------*/
 #ifndef custom_H
 #define custom_H

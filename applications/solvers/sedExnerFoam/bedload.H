@@ -160,7 +160,7 @@ else if (saturationType == "explicit")
 {
     Info << "Explicit saturation" << endl;
     // time step
-    const scalar& deltaT = runTime.time().deltaT().value();
+    const scalar deltaT = runTime.deltaTValue();
     scalar TsatLim = 2 * deltaT;
     scalar TsatCorr = max(Tsat->value(), TsatLim);
     if (Tsat->value() < TsatLim)
@@ -289,7 +289,7 @@ else if (saturationType == "explicit")
 }
 else if (saturationType == "semiImplicit")
 {
-    const scalar& deltaT = runTime.time().deltaT().value();
+    const scalar deltaT = runTime.deltaTValue();
 
     // access to projected faMesh
     const projectedFaMesh& meshProj = bed.aProjMesh();

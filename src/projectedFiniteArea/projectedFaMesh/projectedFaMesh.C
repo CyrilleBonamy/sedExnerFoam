@@ -26,8 +26,12 @@ License
 
 void Foam::projectedFaMesh::clearGeom() const
 {
+    deleteDemandDrivenData(LePtr_);
+    deleteDemandDrivenData(magLePtr_);
     deleteDemandDrivenData(areaCentresPtr_);
     deleteDemandDrivenData(edgeCentresPtr_);
+    deleteDemandDrivenData(pointCoordsPtr_);
+    deleteDemandDrivenData(SPtr_);
 }
 
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
@@ -46,8 +50,12 @@ Foam::projectedFaMesh::projectedFaMesh
     edgeOwner_(aMesh.edgeOwner()),
     edgeNeighbour_(aMesh.edgeNeighbour()),
     projectNormal_(projectNormal/mag(projectNormal)),
+    LePtr_(nullptr),
+    magLePtr_(nullptr),
     areaCentresPtr_(nullptr),
-    edgeCentresPtr_(nullptr)
+    edgeCentresPtr_(nullptr),
+    pointCoordsPtr_(nullptr),
+    SPtr_(nullptr)
 {}
 
 // * * * * * * * * * * * * * * * * Destructor  * * * * * * * * * * * * * * * //

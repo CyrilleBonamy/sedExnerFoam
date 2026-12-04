@@ -68,8 +68,8 @@
           <span class="m-breadcrumb"><a href="namespaceFoam.html">Foam</a>::<wbr/></span>sedimentBed <span class="m-thin">class</span>
           <div class="m-doc-include m-code m-inverted m-text-right"><span class="cp">#include</span> <a class="cpf" href="sedimentBed_8H.html">&lt;https://github.com/sedfoam/sedExnerFoam/blob/master/src/sedimentBed/sedimentBed.H&gt;</a></div>
         </h1>
-        <p>Manage the presence of a sediment bed in the domain.</p>
-<p><a name="Description"></a></p><aside class="m-note m-default"><h4>Source files</h4><ul><li><a href="https://github.com/sedfoam/sedExnerFoam/blob/master/src/sedimentBed/sedimentBed.H">sedimentBed.H</a></li><li><a href="https://github.com/sedfoam/sedExnerFoam/blob/master/src/sedimentBed/sedbedManager.C">sedbedManager.C</a></li></ul></aside>
+        <p>Sediment bed object, built from constant/bedloadProperties: <a href="classFoam_1_1sedimentBed.html" class="m-doc">sedimentBed</a> on/off, sedimentBedPatches, bedMotion, rigidBed. Owns the finite-area mesh of the bed patches (aMesh), its horizontal projection along g (aProjMesh), the volume/surface mapping (vsm), the bedload model and the critical Shields model (left empty with criticalShieldsModel type readFromFile: <a href="classFoam_1_1sedimentBed.html#ab554f2adcf4118cf283528c33931bc4f" class="m-doc">critShieldsModel()</a> must not be called in that case). interpFaceToVertices: area-weighted interpolation of a face field to the faMesh points, computed on the local processor only.</p>
+<p><a name="Description"></a></p><aside class="m-note m-default"><h4>Source files</h4><ul><li><a href="https://github.com/sedfoam/sedExnerFoam/blob/master/src/sedimentBed/sedimentBed.H">sedimentBed.H</a></li><li><a href="https://github.com/sedfoam/sedExnerFoam/blob/master/src/sedimentBed/sedimentBed.C">sedimentBed.C</a></li><li><a href="https://github.com/sedfoam/sedExnerFoam/blob/master/src/sedimentBed/sedimentBedDemandDrivenData.C">sedimentBedDemandDrivenData.C</a></li></ul></aside>
       </div>
     </div>
   </div>

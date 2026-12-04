@@ -67,8 +67,7 @@
         <h1>
           <span class="m-breadcrumb"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">https://github.com/sedfoam/sedExnerFoam/blob/master/src</a>/</span><span class="m-breadcrumb"><a href="dir_014b155e1ffde69d56108aa6fa935e33.html">criticalShieldsModels</a>/</span>criticalShieldsModel.H <span class="m-thin">file</span>
         </h1>
-        <p>Base class of the critical Shields number models (run-time selection on the &#x27;type&#x27; entry of bedloadProperties/criticalShieldsModel; the value &#x27;readFromFile&#x27; is handled by the solver and builds no model). A model provides the flat bed value critShields0(Dstar), with Dstar = dS ((rhoS/rhoF - 1) g/nu^2)^(1/3) (computed by the solver)</p>
-<p><strong>Original source file</strong> <a href="https://github.com/sedfoam/sedExnerFoam/blob/master/src/criticalShieldsModels/criticalShieldsModel.H">criticalShieldsModel.H</a></p><p><a name="Description"></a></p><p>slopeCorrection on/off (default off), for a bed slope beta, repose angle phi and angle alpha between the downslope direction and the shear stress: critShields = critShields0 (cos(beta&#x27;) sqrt(1 - (sin(alpha) tan(beta&#x27;)/tan(phi))^2) - cos(alpha) sin(beta&#x27;) /tan(phi)), beta&#x27; = min(beta, phi) Note: viscousDiameter() and Dstar() are not used by the solvers; viscousDiameter() uses the integer exponent 1/3 (= 0).</p>
+<p><strong>Original source file</strong> <a href="https://github.com/sedfoam/sedExnerFoam/blob/master/src/criticalShieldsModels/criticalShieldsModel.H">criticalShieldsModel.H</a></p>
       </div>
     </div>
   </div>

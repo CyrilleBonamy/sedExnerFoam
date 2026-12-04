@@ -110,11 +110,11 @@
                 </ul>
               </li>
               <li>class <a href="classFoam_1_1projectedFaMesh.html" class="m-doc">projectedFaMesh</a> <span class="m-doc"></span></li>
-              <li>class <a href="classFoam_1_1sedimentBed.html" class="m-doc">sedimentBed</a> <span class="m-doc">Sediment bed object, built from constant/bedloadProperties: <a href="classFoam_1_1sedimentBed.html" class="m-doc">sedimentBed</a> on/off, sedimentBedPatches, bedMotion, rigidBed. Owns the finite-area mesh of the bed patches (aMesh), its horizontal projection along g (aProjMesh), the volume/surface mapping (vsm), the bedload model and the critical Shields model (left empty with criticalShieldsModel type readFromFile: <a href="classFoam_1_1sedimentBed.html#ab554f2adcf4118cf283528c33931bc4f" class="m-doc">critShieldsModel()</a> must not be called in that case). interpFaceToVertices: area-weighted interpolation of a face field to the faMesh points, computed on the local processor only.</span></li>
+              <li>class <a href="classFoam_1_1sedimentBed.html" class="m-doc">sedimentBed</a> <span class="m-doc">Manage the presence of a sediment bed in the domain.</span></li>
               <li>class <a href="classFoam_1_1settlingModel.html" class="m-doc">settlingModel</a> <span class="m-doc"></span></li>
             </ul>
           </li>
-          <li>class <a href="classFoam_1_1faMeshProjection.html" class="m-doc">Foam::faMeshProjection</a> <span class="m-doc">Projection of a faMesh on the plane normal to projectNormal (the horizontal plane, normal eg, in the solvers): face centres, edge centres, point coordinates, face areas S = S_faMesh (n &amp; eg) and edge vectors Le (projected direction, length of the projected edge, pointing from owner to neighbour face). Topology (owner, neighbour, numbers of faces/edges) is copied from the faMesh. The geometry is computed on demand and cached; it is not recomputed when the mesh moves, which is valid as long as the bed points only move along projectNormal.</span></li>
+          <li>class <a href="classFoam_1_1faMeshProjection.html" class="m-doc">Foam::faMeshProjection</a> <span class="m-doc">Manage the presence of a sediment bed in the domain.</span></li>
         </ul>
         <script>
         function toggle(e) {

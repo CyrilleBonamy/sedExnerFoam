@@ -31,8 +31,8 @@ Description
         critShields = critShields0 (cos(beta') sqrt(1 - (sin(alpha)
                       tan(beta')/tan(phi))^2) - cos(alpha) sin(beta')
                       /tan(phi)),   beta' = min(beta, phi)
-    Note: viscousDiameter() and Dstar() are not used by the solvers;
-    viscousDiameter() uses the integer exponent 1/3 (= 0).
+    Note: viscousDiameter() and Dstar() are not used by the solvers, which
+    compute Dstar in createFields.H.
 
 \*---------------------------------------------------------------------------*/
 #ifndef criticalShieldsModel_H

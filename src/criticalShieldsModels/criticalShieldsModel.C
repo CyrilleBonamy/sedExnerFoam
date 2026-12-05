@@ -155,7 +155,7 @@ Foam::criticalShieldsModels::criticalShieldsModel::viscousDiameter
 )
 {
     dimensionedScalar s(rhoS/rhoF);  // density ratio
-    dimensionedScalar dv = Foam::pow(Foam::pow(nu, 2)/(g*(s-1)), 1/3);
+    dimensionedScalar dv = Foam::pow(Foam::pow(nu, 2)/(g*(s-1)), 1.0/3.0);
     return dv;
 }
 

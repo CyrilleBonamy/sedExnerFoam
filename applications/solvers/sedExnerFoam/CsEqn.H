@@ -228,7 +228,7 @@ if (switchMULES=="on")
 
     CsEqn.solve(mesh.solver("CsDiffusion"));
 
-    phiCs += CsEqn.flux();
+    // phiCs += CsEqn.flux();  // not used afterwards
 
     Cs.correctBoundaryConditions();
 

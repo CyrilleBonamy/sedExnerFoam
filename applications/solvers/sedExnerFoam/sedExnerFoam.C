@@ -106,8 +106,6 @@ int main(int argc, char *argv[])
     #include "createFields.H"
     #include "createFaFields.H"
     #include "createUfIfPresent.H"
-    #include "CourantNo.H"
-    #include "setInitialDeltaT.H"
 
     turbulence->validate();
 
@@ -171,9 +169,23 @@ int main(int argc, char *argv[])
             #include "bedCourantNo.H"
             #include "setDeltaT.H"
 
-            runTime.setDeltaT(min(runTime.deltaTValue(), deltaTBed));
-            Info << "deltaT (after bed motion constraint) = "
-                 << runTime.deltaTValue() << " s" << endl;
+            // The bed motion constraint only adjusts a variable time step:
+            // with adjustTimeStep off, deltaT stays the one of controlDict
+            // and the user is only warned.
+            if (adjustTimeStep)
+            {
+                runTime.setDeltaT(min(runTime.deltaTValue(), deltaTBed));
+                Info << "deltaT (after bed motion constraint) = "
+                     << runTime.deltaTValue() << " s" << endl;
+            }
+            else if (runTime.deltaTValue() > deltaTBed)
+            {
+                WarningInFunction
+                    << "deltaT = " << runTime.deltaTValue()
+                    << " s exceeds the bed motion limit " << deltaTBed
+                    << " s (maxCoBed); adjustTimeStep is off, deltaT is"
+                    << " not changed." << endl;
+            }
         }
 
         ++runTime;

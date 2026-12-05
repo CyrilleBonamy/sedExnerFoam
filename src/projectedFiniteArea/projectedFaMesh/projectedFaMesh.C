@@ -92,12 +92,12 @@ label Foam::projectedFaMesh::nFaces() const
     return nFaces_;
 }
 
-const labelList Foam::projectedFaMesh::edgeOwner() const
+const Foam::labelList& Foam::projectedFaMesh::edgeOwner() const
 {
     return edgeOwner_;
 }
 
-const labelList Foam::projectedFaMesh::edgeNeighbour() const
+const Foam::labelList& Foam::projectedFaMesh::edgeNeighbour() const
 {
     return edgeNeighbour_;
 }

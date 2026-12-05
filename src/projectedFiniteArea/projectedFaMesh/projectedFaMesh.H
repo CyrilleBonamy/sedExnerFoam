@@ -143,11 +143,11 @@ public:
 
     //- Edge owner adressing
     // ith element is label of face owning edge i
-    const labelList edgeOwner() const;
+    const labelList& edgeOwner() const;
 
     //- Edge neighbour adressing
     // ith element is label of face neighbour to  edge i
-    const labelList edgeNeighbour() const;
+    const labelList& edgeNeighbour() const;
 
     // Demand driven data
 

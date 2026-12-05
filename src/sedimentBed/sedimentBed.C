@@ -21,6 +21,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "sedimentBed.H"
+#include "syncTools.H"
 
 // * * * * * * * * * * * * * * * Local Functions * * * * * * * * * * * * * * //
 
@@ -232,8 +233,10 @@ void Foam::sedimentBed::interpFaceToVertices
             sumH[globLabels[pi]] += dHpoints[pi];
             sumW[globLabels[pi]] += normWeight[pi];
         }
-        reduce(sumH.data(), sumH.size(), sumOp<scalar>(), UPstream::msgType());
-        reduce(sumW.data(), sumW.size(), sumOp<scalar>(), UPstream::msgType());
+        // point labels are local to each processor: synchronise coupled
+        // (processor) points only, not a global reduction over all points
+        syncTools::syncPointList(mesh_, sumH, plusEqOp<scalar>(), scalar(0));
+        syncTools::syncPointList(mesh_, sumW, plusEqOp<scalar>(), scalar(0));
         forAll(dHpoints, pi)
         {
             dHpoints[pi] = sumH[globLabels[pi]];

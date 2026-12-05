@@ -31,8 +31,9 @@ vectorField qavProj = meshProj.project(qav);
 // projected bedload flux through projected faMesh edges
 scalarField& phiqbProj = phiqbProjPtr.ref();
 
-// Initialize to zero (CRITICAL!)
-phiqbProj = Zero;
+// phiqbProj is reset to zero in bedShearStress.H and may already hold the
+// on-edge avalanche flux (sedimAvalanche.H, onEdge on): accumulate, do not
+// reset or overwrite it here.
 
 // projected edge centers coordinates
 const vectorField& xEdgesProj = meshProj.edgeCentres();
@@ -75,7 +76,7 @@ qavProj[neighbour[edgei]]) / (distOwner + distNeighbour);
             }
         }
 
-        phiqbProj[edgei] = (qbEdgei + qavEdgei) & LeProj[edgei];
+        phiqbProj[edgei] += (qbEdgei + qavEdgei) & LeProj[edgei];
     }
 }
 else if (qbScheme == "upwind")
@@ -113,7 +114,7 @@ qavProj[neighbour[edgei]]) / (distOwner + distNeighbour);
             }
         }
 
-        phiqbProj[edgei] = (qbEdgei + qavEdgei) & LeProj[edgei];
+        phiqbProj[edgei] += (qbEdgei + qavEdgei) & LeProj[edgei];
     }
 }
 
@@ -188,7 +189,7 @@ forAll(aMesh.boundary(), patchi)
             }
         }
 
-        phiqbProj[edgei] = (qbEdgei + qavEdgei) & edgeLeProj;
+        phiqbProj[edgei] += (qbEdgei + qavEdgei) & edgeLeProj;
         edgei++;
     }
 }

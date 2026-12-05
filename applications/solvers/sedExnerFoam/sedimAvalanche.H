@@ -66,25 +66,21 @@ else
     vectorField slopeDir = eg - nEdges * (eg & nEdges);
     slopeDir /= (Foam::mag(slopeDir) + SMALL);
 
-    // edge length vectors
-    const vectorField& Le = bed.aMesh().Le();
+    // projected edge length vectors, consistent with balanceBedload.H
+    const vectorField& LeProj = meshProj.Le();
 
     vectorField qbAvEdge =
         bedloadMod.qbAvalanche(slopeAngle, slopeDir, betaRep);
 
     for (label edgei = 0; edgei < meshProj.nInternalEdges(); edgei++)
     {
-        phiqbProj[edgei] += qbAvEdge[edgei] & Le[edgei];
+        phiqbProj[edgei] += qbAvEdge[edgei] & LeProj[edgei];
     }
 
-    // coupled (processor) edges: orient the projected edge normal with a
-    // global rule so that both processors compute the same avalanche flux
-    // vector; Le has opposite signs on the two sides of the interface,
-    // giving equal and opposite contributions in the bedload balance
-    const vector exP = meshProj.project(vector(1, 0, 0));
-    const vector eyP = meshProj.project(vector(0, 1, 0));
-    const vector ezP = meshProj.project(vector(0, 0, 1));
-
+    // coupled (processor) edges: same slope law as on internal edges, using
+    // the bed normal at the edge (identical on both sides of the interface);
+    // Le has opposite signs on the two sides, giving equal and opposite
+    // contributions in the bedload balance
     forAll(bed.aMesh().boundary(), patchi)
     {
         const faPatch& patch = bed.aMesh().boundary()[patchi];
@@ -97,25 +93,17 @@ else
             bed.aMesh().edgeAreaNormals().boundaryField()[patchi];
         const vectorField& LeB = bed.aMesh().Le().boundaryField()[patchi];
 
+        const scalarField slopeAngleB(Foam::acos(nEdgesB & eg));
+        vectorField slopeDirB(eg - nEdgesB * (eg & nEdgesB));
+        slopeDirB /= (Foam::mag(slopeDirB) + SMALL);
+
+        const vectorField qbAvB =
+            bedloadMod.qbAvalanche(slopeAngleB, slopeDirB, betaRep);
+
         label edgei = patch.start();
         forAll(patch, patchEdgei)
         {
-            vector nProj = meshProj.project(nEdgesB[patchEdgei]);
-            scalar s = nProj & exP;
-            if (Foam::mag(s) <= VSMALL) { s = nProj & eyP; }
-            if (Foam::mag(s) <= VSMALL) { s = nProj & ezP; }
-            if (s < 0) { nProj = -nProj; }
-
-            const scalar slopeAngleI = Foam::acos(nProj & eg);
-            vector slopeDirI = eg - nProj * (eg & nProj);
-            slopeDirI /= (Foam::mag(slopeDirI) + SMALL);
-
-            const scalarField betaI(1, slopeAngleI);
-            const vectorField dirI(1, slopeDirI);
-            const tmp<vectorField> qbAvT =
-                bedloadMod.qbAvalanche(betaI, dirI, betaRep);
-            const vector qbAvI = qbAvT()[0];
-
+            const vector& qbAvI = qbAvB[patchEdgei];
             phiqbProj[edgei] += qbAvI & meshProj.project(LeB[patchEdgei]);
             edgei++;
         }

@@ -218,31 +218,19 @@ void Foam::sedimentBed::interpFaceToVertices
             normWeight[piGlob] += areaPF;
         }
     }
-    if (Pstream::parRun())
-    {
-        // map faMesh local point labels to global (volume mesh) point labels
-        const labelList& globLabels = aMesh_->patch().meshPoints();
-
-        // scatter local contributions into global point labels and sum them
-        // across processors, so that points shared by several processors
-        // (processor patches) get the total over all their adjacent faces
-        scalarField sumH(mesh_.nPoints(), Zero);
-        scalarField sumW(mesh_.nPoints(), Zero);
-        forAll(dHpoints, pi)
-        {
-            sumH[globLabels[pi]] += dHpoints[pi];
-            sumW[globLabels[pi]] += normWeight[pi];
-        }
-        // point labels are local to each processor: synchronise coupled
-        // (processor) points only, not a global reduction over all points
-        syncTools::syncPointList(mesh_, sumH, plusEqOp<scalar>(), scalar(0));
-        syncTools::syncPointList(mesh_, sumW, plusEqOp<scalar>(), scalar(0));
-        forAll(dHpoints, pi)
-        {
-            dHpoints[pi] = sumH[globLabels[pi]];
-            normWeight[pi] = sumW[globLabels[pi]];
-        }
-    }
+    // Points shared with processor or cyclic patches (also in serial runs,
+    // e.g. periodic beds) only received the contributions of the local
+    // faces: sum the contributions of all their adjacent faces. Only the
+    // bed points are exchanged; no-op without coupled patches.
+    const labelList& bedMeshPoints = aMesh_->patch().meshPoints();
+    syncTools::syncPointList
+    (
+        mesh_, bedMeshPoints, dHpoints, plusEqOp<scalar>(), scalar(0)
+    );
+    syncTools::syncPointList
+    (
+        mesh_, bedMeshPoints, normWeight, plusEqOp<scalar>(), scalar(0)
+    );
 
     // Normalise interpolation weights
     dHpoints /= normWeight;

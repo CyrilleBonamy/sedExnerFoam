@@ -78,8 +78,9 @@ else
     }
 
     // coupled (processor) edges: same slope law as on internal edges, using
-    // the bed normal at the edge (identical on both sides of the interface);
-    // Le has opposite signs on the two sides, giving equal and opposite
+    // the bed normal at the edge (identical on both sides of the interface)
+    // and the same projected edge vector LeProj as on internal edges; Le has
+    // opposite signs on the two sides, giving equal and opposite
     // contributions in the bedload balance
     forAll(bed.aMesh().boundary(), patchi)
     {
@@ -91,7 +92,6 @@ else
 
         const vectorField& nEdgesB =
             bed.aMesh().edgeAreaNormals().boundaryField()[patchi];
-        const vectorField& LeB = bed.aMesh().Le().boundaryField()[patchi];
 
         const scalarField slopeAngleB(Foam::acos(nEdgesB & eg));
         vectorField slopeDirB(eg - nEdgesB * (eg & nEdgesB));
@@ -104,7 +104,7 @@ else
         forAll(patch, patchEdgei)
         {
             const vector& qbAvI = qbAvB[patchEdgei];
-            phiqbProj[edgei] += qbAvI & meshProj.project(LeB[patchEdgei]);
+            phiqbProj[edgei] += qbAvI & LeProj[edgei];
             edgei++;
         }
     }

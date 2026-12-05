@@ -39,7 +39,7 @@ scalarField& phiqbProj = phiqbProjPtr.ref();
 const vectorField& xEdgesProj = meshProj.edgeCentres();
 // projected face centers coordinates
 const vectorField& xFacesProj = meshProj.areaCentres();
-// projected edge vectors, oriented toward owner face
+// projected edge vectors, pointing from owner to neighbour face
 const vectorField& LeProj = meshProj.Le();
 // face owner list
 const labelList& owner = meshProj.edgeOwner();
@@ -138,8 +138,9 @@ forAll(aMesh.boundary(), patchi)
     label edgei = patch.start();
     forAll(patch, patchEdgei)
     {
-        const vector edgeLeProj =
-            meshProj.project(aMesh.Le().boundaryField()[patchi][patchEdgei]);
+        // projected edge vector, same definition as on internal edges
+        // (projected edge length times projected normal direction)
+        const vector& edgeLeProj = LeProj[edgei];
 
         const vector qbOwn = meshProj.project(qb[owner[edgei]]);
         const vector qbGho = meshProj.project(QbBound[patchEdgei]);
@@ -195,28 +196,60 @@ forAll(aMesh.boundary(), patchi)
 }
 
 // === APPLY RIGID BED CONSTRAINT (careful with threshold!) ===
+// No flux may leave a face where the sediment layer above the rigid bed is
+// exhausted. On a processor edge the test is done on both sides with the
+// same (owner or ghost) value, so that both processors cut the same flux.
 if (bed.rigidBed())
 {
     areaScalarField& HsedBed = HsedBedPtr.ref();
-    for (label edgei = 0; edgei < meshProj.nEdges(); edgei++)
+    // ghost (neighbour processor) values of HsedBed
+    HsedBed.correctBoundaryConditions();
+
+    // internal edges
+    for (label edgei = 0; edgei < meshProj.nInternalEdges(); edgei++)
     {
-        if (phiqbProj[edgei] > 0)  // Flux sortant
+        if (phiqbProj[edgei] > 0)  // flux leaving the owner face
         {
             if (HsedBed[owner[edgei]] <= 1e-6)
             {
                 phiqbProj[edgei] = 0;
             }
         }
-        else if
-        (
-            edgei < meshProj.nInternalEdges()
-         && phiqbProj[edgei] < 0
-        )  // Flux entrant from an internal neighbour
+        else if (phiqbProj[edgei] < 0)  // flux leaving the neighbour face
         {
             if (HsedBed[neighbour[edgei]] <= 1e-6)
             {
                 phiqbProj[edgei] = 0;
             }
+        }
+    }
+
+    // boundary edges
+    forAll(aMesh.boundary(), patchi)
+    {
+        const faPatch& patch = aMesh.boundary()[patchi];
+        const bool coupled = patch.coupled();
+        const scalarField& HsedBedB = HsedBed.boundaryField()[patchi];
+
+        label edgei = patch.start();
+        forAll(patch, patchEdgei)
+        {
+            if (phiqbProj[edgei] > 0)  // flux leaving the owner face
+            {
+                if (HsedBed[owner[edgei]] <= 1e-6)
+                {
+                    phiqbProj[edgei] = 0;
+                }
+            }
+            else if (coupled && phiqbProj[edgei] < 0)
+            {
+                // flux leaving the face of the neighbour processor
+                if (HsedBedB[patchEdgei] <= 1e-6)
+                {
+                    phiqbProj[edgei] = 0;
+                }
+            }
+            edgei++;
         }
     }
 }
